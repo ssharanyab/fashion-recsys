@@ -1,0 +1,100 @@
+# ---------- Project data & artifacts (never commit) ----------
+data/
+!data/.gitkeep
+*.csv
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+
+# Trained models and indexes
+models/
+artifacts/
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.ckpt
+*.pkl
+*.joblib
+*.faiss
+*.index
+*.npy
+*.npz
+
+# Experiment tracking
+mlruns/
+mlartifacts/
+wandb/
+lightning_logs/
+tensorboard/
+runs/
+
+# Kaggle
+kaggle.json
+*.zip
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+.installed.cfg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Testing / tooling caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# ---------- Secrets / config ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials*.json
+
+# ---------- Docker ----------
+docker-compose.override.yml
+
+# ---------- IDEs ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Logs & temp ----------
+*.log
+logs/
+tmp/
+temp/
