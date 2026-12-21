@@ -7,3 +7,13 @@ Surprise: one-time buyers and sales concentration are lower than I expected.
 Decision: Parquet over CSV (size, read speed, types preserved).
 Hypothesis to test: popularity over the last 1-2 weeks beats all-time popularity.
 Next: time-based split + MAP@12 harness with tests.
+
+## 2026-12-21 - Eval harness and popularity baselines
+Built: time-split ground truth, MAP@12 (6 tests passing), popularity baselines.
+Numbers: 68,984 validation customers. MAP@12: 7d 0.00875, 14d 0.00710, 28d 0.00548, all-time 0.00290.
+Result: hypothesis confirmed. Recent popularity beats all-time by ~3x.
+Surprise: notebook imports failed because the working directory was notebooks/, not the repo root.
+Decision: same top-12 for everyone is the bar. Window chosen on the validation week, so for the ranker
+I will tune on an earlier week. Windows of 1 to 7 days scored within noise of each other (0.0088 to 0.0098). I chose 7 days for stability rather than the single best score, to avoid overfitting to the validation week.
+Next: repurchase baseline (each customer's own past purchases), padded with 7-day popularity.
+
