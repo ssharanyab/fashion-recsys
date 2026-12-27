@@ -17,3 +17,9 @@ Decision: same top-12 for everyone is the bar. Window chosen on the validation w
 I will tune on an earlier week. Windows of 1 to 7 days scored within noise of each other (0.0088 to 0.0098). I chose 7 days for stability rather than the single best score, to avoid overfitting to the validation week.
 Next: repurchase baseline (each customer's own past purchases), padded with 7-day popularity.
 
+
+## 2026-12-27 - Candidates and LightGBM ranker
+Built: repurchase, co-purchase and popularity candidates; LambdaRank model (src/ranker.py).
+Numbers: MAP@12 popularity 0.00875, repurchase+popularity 0.02465, ranker 0.03422. Candidate recall 0.1035.
+Decision: fixed hyperparameters, no tuning, so the validation week is scored without selection.
+Next: raise candidate recall.
