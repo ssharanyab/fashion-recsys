@@ -32,20 +32,12 @@ uv run python -m src.ranker
 uv run pytest
 ```
 
-## Planned work
+## Status
+- **Done:** data conversion, time-based evaluation, popularity and repurchase baselines, candidate generation, LightGBM ranker.
+- **In progress:** serving (FastAPI).
+- **Next:** better candidate recall (embeddings and FAISS), experiment tracking, Docker, CI and deploy, latency benchmark.
 
-```
-Still to build
-WP	What	Priority	Planned day
-WP3	Repurchase baseline	Must have	Tue Dec 22
-WP4	Co-purchase candidates	Should have	Tue Dec 22
-WP5	Candidate set builder, with candidate recall	Must have	Wed Dec 23
-WP6	Ranker training data and features, the hardest step	Must have	Wed and Thu
-WP7	LightGBM ranker, the first big result	Must have	Thu Dec 24
-WP8	Embeddings and FAISS	Should have	Fri Dec 25
-WP9	FastAPI service with tests	Must have	Fri Dec 25
-WP10	MLflow tracking	Must have	Sat Dec 26
-WP11	Docker, CI and deploy	Must have	Sat Dec 26
-WP12	Latency benchmark	Must have	Sat or Sun
-WP13	README, demo video, mock interview	Must have	Sun Dec 27
-```
+## Limitations
+- Training uses only customers with at least one purchase among their candidates. This is standard for ranking, since a group with no hit teaches the ranker nothing.
+- Evaluation covers only customers who bought in the validation week, so it says nothing about who will buy at all.
+- The training window is short: three weeks.

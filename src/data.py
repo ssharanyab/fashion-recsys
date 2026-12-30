@@ -19,14 +19,16 @@ def csv_to_parquet():
                           types={{'article_id': 'VARCHAR', 'customer_id': 'VARCHAR'}})
         ) TO '{PROC}/transactions.parquet' (FORMAT PARQUET, COMPRESSION ZSTD)
     """)
-    for name in ("articles", "customers"):
-        con.execute(f"""
-            COPY (SELECT * FROM read_csv('{RAW}/articles.csv',
+    con.execute(f"""
+        COPY (SELECT * FROM read_csv('{RAW}/articles.csv',
                                      types={{'article_id': 'VARCHAR'}}))
-            TO '{PROC}/articles.parquet' (FORMAT PARQUET, COMPRESSION ZSTD)
-        """) if name == "articles" else   con.execute(f"""
-            COPY (SELECT * FROM read_csv('{RAW}/customers.csv'))
-            TO '{PROC}/customers.parquet' (FORMAT PARQUET, COMPRESSION ZSTD)
-        """)
+        TO '{PROC}/articles.parquet' (FORMAT PARQUET, COMPRESSION ZSTD)
+    """)
+    con.execute(f"""
+        COPY (SELECT * FROM read_csv('{RAW}/customers.csv'))
+        TO '{PROC}/customers.parquet' (FORMAT PARQUET, COMPRESSION ZSTD)
+    """)
+
+
 if __name__ == "__main__":
     csv_to_parquet()
